@@ -1,0 +1,6 @@
+{
+  "name": "candidatura-filter",
+  "version": "1.0.0",
+  "description": "Filtragem automática de candidaturas - Upload Excel, filtra, exporta",
+  "private": true
+}

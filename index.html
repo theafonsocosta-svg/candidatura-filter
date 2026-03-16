@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filtro de Candidaturas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Filtro de Candidaturas</h1>
+            <p class="subtitle">Upload do Excel do Typeform &rarr; Filtragem automática &rarr; Download</p>
+        </header>
+
+        <!-- Step 1: Upload -->
+        <section id="step-upload" class="step active">
+            <div class="step-header">
+                <span class="step-number">1</span>
+                <h2>Upload do Excel</h2>
+            </div>
+            <div class="upload-zone" id="dropZone">
+                <div class="upload-icon">📄</div>
+                <p>Arrasta o ficheiro Excel aqui</p>
+                <p class="upload-hint">ou clica para selecionar</p>
+                <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" hidden>
+            </div>
+            <div id="fileInfo" class="file-info hidden">
+                <span id="fileName"></span>
+                <span id="rowCount"></span>
+                <button id="removeFile" class="btn-icon" title="Remover">&times;</button>
+            </div>
+        </section>
+
+        <!-- Step 2: Map Columns -->
+        <section id="step-map" class="step hidden">
+            <div class="step-header">
+                <span class="step-number">2</span>
+                <h2>Mapear Colunas</h2>
+            </div>
+            <p class="step-desc">Seleciona as colunas que correspondem às perguntas de qualificação:</p>
+
+            <div class="mapping-card">
+                <label for="colExercicios">
+                    <span class="question-tag">Pergunta 1</span>
+                    "Estás disposto/a a fazer exercícios como parte do processo de recrutamento?"
+                </label>
+                <select id="colExercicios"></select>
+            </div>
+
+            <div class="mapping-card">
+                <label for="colRoleplay">
+                    <span class="question-tag">Pergunta 2</span>
+                    "Estás disposto/a a realizar uma etapa de roleplay (simulação de reunião comercial)?"
+                </label>
+                <select id="colRoleplay"></select>
+            </div>
+
+            <div class="mapping-card">
+                <label for="colNome">
+                    <span class="question-tag">Nome</span>
+                    Coluna com o nome do candidato (opcional)
+                </label>
+                <select id="colNome">
+                    <option value="">-- Nenhuma --</option>
+                </select>
+            </div>
+
+            <div class="positive-answers">
+                <h3>Respostas positivas aceites</h3>
+                <p class="step-desc">Palavras que contam como "Sim" (separadas por vírgula):</p>
+                <input type="text" id="positiveWords" value="Sim, sim, Yes, yes, S, s, Claro, claro, Obvio, Com certeza">
+            </div>
+
+            <button id="btnFilter" class="btn-primary">Filtrar Candidaturas</button>
+        </section>
+
+        <!-- Step 3: Results -->
+        <section id="step-results" class="step hidden">
+            <div class="step-header">
+                <span class="step-number">3</span>
+                <h2>Resultados</h2>
+            </div>
+
+            <div class="results-summary">
+                <div class="result-card qualified">
+                    <div class="result-number" id="qualifiedCount">0</div>
+                    <div class="result-label">Qualificados</div>
+                </div>
+                <div class="result-card disqualified">
+                    <div class="result-number" id="disqualifiedCount">0</div>
+                    <div class="result-label">Excluídos</div>
+                </div>
+                <div class="result-card total">
+                    <div class="result-number" id="totalCount">0</div>
+                    <div class="result-label">Total</div>
+                </div>
+            </div>
+
+            <div class="results-actions">
+                <button id="btnDownloadQualified" class="btn-primary">Descarregar Qualificados (.xlsx)</button>
+                <button id="btnDownloadExcluded" class="btn-secondary">Descarregar Excluídos (.xlsx)</button>
+                <button id="btnReset" class="btn-ghost">Nova Filtragem</button>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab active" data-tab="qualified">Qualificados</button>
+                <button class="tab" data-tab="disqualified">Excluídos</button>
+            </div>
+
+            <div class="table-wrapper">
+                <table id="resultsTable">
+                    <thead id="resultsHead"></thead>
+                    <tbody id="resultsBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
