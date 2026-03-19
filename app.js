@@ -164,8 +164,12 @@ btnFilter.addEventListener('click', () => {
     disqualifiedRows = [];
 
     sheetData.forEach(row => {
-        const answerEx = String(row[exerciciosHeader] || '').trim().toLowerCase();
-        const answerRp = String(row[roleplayHeader] || '').trim().toLowerCase();
+        const rawEx = row[exerciciosHeader];
+        const rawRp = row[roleplayHeader];
+
+        // Handle Excel booleans (true/false) and string values
+        const answerEx = (typeof rawEx === 'boolean') ? String(rawEx).toLowerCase() : String(rawEx || '').trim().toLowerCase();
+        const answerRp = (typeof rawRp === 'boolean') ? String(rawRp).toLowerCase() : String(rawRp || '').trim().toLowerCase();
 
         const passEx = positiveList.some(w => answerEx === w || answerEx.startsWith(w));
         const passRp = positiveList.some(w => answerRp === w || answerRp.startsWith(w));
